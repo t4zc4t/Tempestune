@@ -1,6 +1,6 @@
 name: Rules check
 
-# the shared part of CONTRIBUTING.md has to match IGC HQ's copy word for word
+# the shared part of CONTRIBUTING.md has to match site-starter's copy word for word
 on:
   push:
     paths: [CONTRIBUTING.md, .github/workflows/rules-check.yml]
@@ -21,14 +21,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Compare with IGC HQ's copy
+      - name: Compare with site-starter's copy
         run: |
           grep -q '^# This project$' CONTRIBUTING.md || { echo "::error::CONTRIBUTING.md has no '# This project' heading"; exit 1; }
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/t4zc4t/igc-hq/main/CONTRIBUTING.md -o "$RUNNER_TEMP/main.md"
+          if [ "${GITHUB_REPOSITORY#*/}" = "site-starter" ]; then echo "This is the master copy"; exit 0; fi
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/t4zc4t/site-starter/main/CONTRIBUTING.md -o "$RUNNER_TEMP/main.md"
           sed '/^# This project$/,$d' "$RUNNER_TEMP/main.md" > "$RUNNER_TEMP/want.md"
           sed '/^# This project$/,$d' CONTRIBUTING.md > "$RUNNER_TEMP/have.md"
           if ! diff -u "$RUNNER_TEMP/want.md" "$RUNNER_TEMP/have.md"; then
-            echo "::error::The shared part differs from IGC HQ's copy. Copy the change to every repo."
+            echo "::error::The shared part differs from site-starter's copy. Copy the change to every repo."
             exit 1
           fi
           echo "Shared part matches"
