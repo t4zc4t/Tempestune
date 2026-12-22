@@ -57,6 +57,8 @@ Layout
 - Every page is about the same height at desktop width, roughly 1,500 to 1,850px. Fill a thin page with useful side cards or merge it with another, don't leave it short or stretch it long.
 - An empty chart or card drops out with one short line saying what's missing. A filter that leaves little data still fills the page, for example by showing every state together instead of a tab per state.
 - Nothing repeats on a page, matching text in a row wraps the same way, nothing overlaps at any width.
+- The header never scrolls sideways or gets cut off. When its links don't fit on one row, on phones and small tablets, it keeps only the logo with the name, the site-wide picker if there is one, and a menu button. The links to pages or sections open from it in a two-column panel under the header, the current one marked, with the theme switch below them. A tap outside, Escape or picking a link closes it. Check it at 320, 360 and 412px wide and in both themes.
+- A site that doesn't have this phone menu yet gets it with its next change, whatever that change is.
 - Cards show only what matters. Details already on an item's own page aren't repeated on its card.
 - A redesign is a proper rethink, never a patch.
 
@@ -137,3 +139,4 @@ Running it
 - 2026-11-23: Slime glow icons, button-only player card with a private Skills panel.
 - 2026-11-23: Last.fm auto-scrobbling, no stats commands.
 - 2026-12-21: The shared rules' master copy moved to site-starter, which is public, so no repo names another project.
+- 2026-12-22: Phone menu made a rule for every site, rows of header links were getting cut off on phones. Worded the same in every repo.
